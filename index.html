@@ -107,18 +107,32 @@ section {
 }
 
 .card {
+ position: relative;
  background: linear-gradient(145deg, #104d3d, #092b35);
  border: 1px solid #39bd82;
  padding: 30px 22px;
  border-radius: 18px;
  text-align: center;
- transition: transform 0.3s ease, box-shadow 0.3s ease;
- will-change: transform;
+ transition: transform 0.3s ease;
+}
+
+.card::before {
+ content: "";
+ position: absolute;
+ inset: 0;
+ border-radius: inherit;
+ box-shadow: 0 10px 25px #00ff8840;
+ opacity: 0;
+ transition: opacity 0.3s ease;
+ pointer-events: none;
 }
 
 .card:hover {
  transform: translateY(-8px);
- box-shadow: 0 10px 25px #00ff8840;
+}
+
+.card:hover::before {
+ opacity: 1;
 }
 
 .card .emoji {
